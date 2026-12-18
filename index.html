@@ -1177,6 +1177,296 @@
     .admin-link-btn:hover {
       background: rgba(255, 255, 255, 0.25);
     }
+
+    /* =====================================================================
+       MODE 3: 30 SECONDS OF FAME (SPEED-RUN & STAGE/DISPLAY UI)
+       ===================================================================== */
+    .nav-tabs {
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    }
+
+    .fame-lock-box {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--off-white);
+      border: 2px dashed #F59E0B;
+      border-radius: 14px;
+    }
+
+    .fame-stage-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: radial-gradient(circle at top, #003580 0%, #001538 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 28px;
+      overflow-y: auto;
+    }
+
+    .fame-stage-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .fame-stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 2px solid #FBBF24;
+      color: #FDE68A;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+    }
+
+    .fame-timer-big {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+      border: 3px solid #93C5FD;
+      padding: 6px 22px;
+      border-radius: 16px;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .fame-timer-big.urgent {
+      color: #FECACA;
+      border-color: #EF4444;
+      background: rgba(220, 38, 38, 0.28);
+      animation: famePulse 0.65s infinite alternate;
+    }
+
+    @keyframes famePulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.04); }
+    }
+
+    .fame-stage-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--text-dark);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 40px);
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .fame-q-text {
+      font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      color: var(--dark-blue);
+      line-height: 1.3;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .fame-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .fame-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fame-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      padding: clamp(14px, 2.2vw, 22px) 20px;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      background: var(--off-white);
+      border: 3px solid #CBD5E0;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.06s ease, background-color 0.08s ease, border-color 0.08s ease;
+    }
+
+    .fame-opt-btn:hover {
+      background: var(--light-blue);
+      border-color: var(--primary-blue);
+    }
+
+    .fame-opt-btn:active {
+      transform: scale(0.985);
+    }
+
+    .fame-opt-letter {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .fame-self-card {
+      background: var(--off-white);
+      border: 2px solid #BFDBFE;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .fame-self-q {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+
+    .fame-self-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fame-self-opt {
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fame-self-opt:hover {
+      border-color: var(--primary-blue);
+      background: var(--light-blue);
+    }
+
+    .fame-progress-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .fame-progress-fill {
+      height: 100%;
+      background: #FBBF24;
+      width: 100%;
+      transition: width 0.1s linear;
+    }
+
+    .fame-source-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+
+    .fame-source-pill.self {
+      background: #E0F2FE;
+      color: #075985;
+      border-color: #7DD3FC;
+    }
+
+    .tv-main-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 240px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 1280px) {
+      .tv-main-grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tv-qr-panel {
+        grid-column: 1 / -1;
+        flex-direction: row !important;
+        justify-content: space-around;
+        align-items: center;
+        text-align: left !important;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .tv-main-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fame-tv-stage-btn {
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+
+    .fame-tv-stage-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .fame-toggle-group {
+      display: inline-flex;
+      background: var(--off-white);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .fame-toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .fame-toggle-btn.active {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
   </style>
 </head>
 <body>
@@ -1197,12 +1487,14 @@
       <p>Jalsa Salana Exhibition — Interactive Knowledge & Puzzle Hub</p>
     </header>
 
-    <!-- Main Navigation Tabs (4 Tabs) -->
+    <!-- Main Navigation Tabs -->
     <div class="nav-tabs" id="mainNavTabs">
       <button class="nav-tab active" id="tabQuiz" onclick="switchTab('quiz')">20-Q Quiz</button>
       <button class="nav-tab" id="tabQuizLb" onclick="switchTab('quizLb')">Quiz Top 10</button>
       <button class="nav-tab" id="tabWordSearch" onclick="switchTab('wordSearch')">Word Puzzle</button>
       <button class="nav-tab" id="tabWsLb" onclick="switchTab('wsLb')">Puzzle Top 10</button>
+      <button class="nav-tab hidden" id="tabFame" onclick="switchTab('fame')">⚡ 30s Fame</button>
+      <button class="nav-tab hidden" id="tabFameLb" onclick="switchTab('fameLb')">Fame Top 10</button>
     </div>
 
     <!-- =================================================================== -->
@@ -1451,6 +1743,212 @@
       <button class="btn btn-primary" style="margin-top: 18px;" onclick="switchTab('wordSearch')">Back to Word Puzzle</button>
     </section>
 
+
+    <!-- =================================================================== -->
+    <!-- MODE 3: 30 SECONDS OF FAME (ADMIN-CONTROLLED SPEED RUN)             -->
+    <!-- =================================================================== -->
+
+    <!-- VIEW 3A: 30s OF FAME LOBBY -->
+    <section class="card hidden" id="viewFameLobby">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+        <h2 class="form-title" style="margin-bottom:0;">⚡ 30 Seconds of Fame</h2>
+        <button class="lb-refresh-btn" onclick="syncFameState(true)">↻ Check Status</button>
+      </div>
+      <p class="form-subtitle">
+        Beat the <strong>30-second countdown</strong>! Tap any option to answer and advance instantly—no Submit or Next button. Speed and accuracy both count!
+      </p>
+
+      <div id="fameClosedPanel" class="fame-lock-box">
+        <div class="ws-lock-icon">🔒</div>
+        <h3 style="color:var(--dark-blue); margin-bottom:6px;">30 Seconds of Fame is Locked</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); max-width:440px; margin:0 auto 16px; line-height:1.5;">
+          This mode is turned on by the Exhibition Admin during live sessions. Listen for the announcement, then tap <strong>Check Status</strong>!
+        </p>
+        <button type="button" class="btn btn-primary" style="max-width:240px;" onclick="syncFameState(true)">
+          Refresh Status
+        </button>
+      </div>
+
+      <div id="fameOpenPanel" class="hidden">
+        <div style="background:var(--success-bg); border:1px solid #86EFAC; color:var(--success); padding:10px 14px; border-radius:10px; font-weight:700; font-size:0.88rem; margin-bottom:16px; text-align:center;">
+          🟢 LIVE NOW! Enter your details to start your 30-second speed run!
+        </div>
+        <form id="fameSelfForm" onsubmit="handleStartFameSelfPlay(event)">
+          <div class="form-group">
+            <label for="fameSelfName">Full Name *</label>
+            <input type="text" id="fameSelfName" placeholder="e.g., Ahmad Muhammad Kwame" required />
+          </div>
+          <div class="form-group">
+            <label for="fameSelfEmail">Email Address (Optional, helps track your best run)</label>
+            <input type="email" id="fameSelfEmail" placeholder="e.g., ahmad@gmail.com" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="startFameSelfBtn">⚡ Start 30-Second Run</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3B: 30s OF FAME ACTIVE (SELF-PLAY) -->
+    <section class="card hidden" id="viewFameSelfGame">
+      <div class="quiz-status-bar">
+        <span class="progress-badge" id="fameSelfScoreBadge">Score: 0 • Q: 1</span>
+        <span class="timer-badge" id="fameSelfTimerBadge" style="font-size:1.25rem; color:var(--danger); border-color:#FCA5A5;">30.0s</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="fameSelfProgressBar" style="width:100%; background:#D97706;"></div>
+      </div>
+      <div class="fame-self-card">
+        <div class="fame-self-q" id="fameSelfQuestionText">Loading question...</div>
+        <div class="fame-self-opts" id="fameSelfOptionsContainer"></div>
+      </div>
+      <p style="text-align:center; font-size:0.8rem; color:var(--text-muted);">
+        Instant advance on click — no Submit or Next button!
+      </p>
+    </section>
+
+    <!-- VIEW 3C: 30s OF FAME RESULTS -->
+    <section class="card hidden" id="viewFameResults">
+      <div class="result-banner">
+        <div class="result-score-circle" style="border-color:#D97706; background:#FFFBEB;">
+          <span class="pct" id="fameResScore" style="color:#B45309;">0</span>
+          <span class="lbl" style="color:#D97706;">Correct</span>
+        </div>
+        <h2 class="form-title" id="fameResPlayerName">Run Complete!</h2>
+        <p class="form-subtitle" id="fameResSourceLabel" style="margin-bottom:0;"></p>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="stat-box">
+          <div class="val" id="fameResAccuracy">0%</div>
+          <div class="key">Accuracy</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="fameResAnswered">0</div>
+          <div class="key">Answered</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="fameResAvgTime">0.0s</div>
+          <div class="key">Avg / Question</div>
+        </div>
+      </div>
+
+      <p id="fameSaveStatusMsg" style="text-align:center; font-size:0.88rem; color:var(--primary-blue); font-weight:600; margin-bottom:14px;">
+        Saving your run...
+      </p>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1; min-width:160px;" onclick="switchTab('fameLb')">View Fame Top 10</button>
+        <button class="btn btn-secondary" style="flex:1; min-width:160px; margin-top:0;" onclick="switchTab('fame')">Play Again</button>
+      </div>
+
+      <div id="fameBreakdownContainer" style="margin-top:20px;"></div>
+    </section>
+
+    <!-- VIEW 3D: 30s OF FAME TOP 10 LEADERBOARD -->
+    <section class="card hidden" id="viewFameLeaderboard">
+      <div class="lb-header" style="flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 class="form-title" style="margin-bottom:2px;">⚡ 30 Seconds of Fame Top 10</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);" id="fameLbSourceSub">Showing configured leaderboard source</p>
+        </div>
+        <button class="lb-refresh-btn" onclick="loadFameLeaderboard()">↻ Refresh</button>
+      </div>
+
+      <div class="lb-list" id="fameLeaderboardList">
+        <p style="text-align:center; color:var(--text-muted); padding:20px;">Loading 30 Seconds of Fame standings...</p>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:18px;" onclick="switchTab('fame')">Back to 30 Seconds of Fame</button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE / AUDIENCE OVERLAY FOR 30 SECONDS OF FAME (ADMIN-REGISTERED)  -->
+    <!-- =================================================================== -->
+    <div id="fameStageOverlay" class="fame-stage-overlay hidden">
+      <div class="fame-stage-topbar">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span class="fame-stage-badge">⚡ 30 SECONDS OF FAME • STAGE MODE</span>
+          <span id="fameStagePlayerLockBadge" style="font-size:1rem; font-weight:800; color:#FFFFFF; background:rgba(255,255,255,0.14); padding:7px 14px; border-radius:10px;">
+            Contestant: Not Registered
+          </span>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div id="fameStageTimerDisplay" class="fame-timer-big">30.0s</div>
+          <button type="button" class="btn-danger-outline" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:rgba(255,255,255,0.4);" onclick="closeFameStageOverlay()">✕ Exit Stage</button>
+        </div>
+      </div>
+
+      <div class="fame-progress-bar">
+        <div id="fameStageProgressFill" class="fame-progress-fill"></div>
+      </div>
+
+      <!-- Stage Step 1: Register & Lock Contestant -->
+      <div id="fameStageSetupBox" class="fame-stage-card" style="text-align:center;">
+        <h2 style="font-size:clamp(1.6rem, 3vw, 2.4rem); font-weight:900; color:var(--dark-blue); margin-bottom:8px;">
+          Register Next Contestant
+        </h2>
+        <p style="font-size:1.05rem; color:var(--text-muted); margin-bottom:22px;">
+          Enter the contestant's name below. It will be <strong>locked for this 30-second run</strong> so the audience can follow along clearly.
+        </p>
+        <div style="max-width:520px; margin:0 auto;">
+          <input
+            type="text"
+            id="fameStageNameInput"
+            placeholder="Contestant full name..."
+            style="width:100%; padding:16px 20px; font-size:1.35rem; font-weight:800; border:3px solid var(--primary-blue); border-radius:14px; text-align:center; margin-bottom:14px;"
+          />
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="width:auto; padding:14px 28px; font-size:1.1rem;" onclick="lockAndStartFameStageRun()">
+              🔒 Lock Name & Start 30s Run!
+            </button>
+          </div>
+          <p id="fameStageSetupMsg" style="margin-top:12px; font-weight:700; color:var(--danger);"></p>
+        </div>
+      </div>
+
+      <!-- Stage Step 2: Live Question Screen -->
+      <div id="fameStagePlayBox" class="fame-stage-card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:1.15rem; font-weight:800; color:var(--text-muted);">
+          <span id="fameStageQCounter">Question 1</span>
+          <span id="fameStageScoreLive" style="color:var(--success); font-size:1.3rem;">Score: 0</span>
+        </div>
+        <div class="fame-q-text" id="fameStageQuestionText">Loading...</div>
+        <div class="fame-options-grid" id="fameStageOptionsContainer"></div>
+      </div>
+
+      <!-- Stage Step 3: Clean Summary Screen -->
+      <div id="fameStageSummaryBox" class="fame-stage-card hidden" style="text-align:center;">
+        <div style="font-size:1.15rem; font-weight:800; color:#D97706; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          ⏱ Time's Up! Run Recorded
+        </div>
+        <h2 id="fameStageSumName" style="font-size:clamp(1.8rem, 3.5vw, 2.8rem); font-weight:900; color:var(--dark-blue); margin-bottom:18px;">
+          Contestant
+        </h2>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; max-width:680px; margin:0 auto 22px;">
+          <div style="background:var(--light-blue); border:2px solid #93C5FD; border-radius:16px; padding:16px;">
+            <div id="fameStageSumScore" style="font-size:2.4rem; font-weight:900; color:var(--dark-blue);">0</div>
+            <div style="font-size:0.9rem; font-weight:700; color:var(--primary-blue);">Score</div>
+          </div>
+          <div style="background:var(--success-bg); border:2px solid #86EFAC; border-radius:16px; padding:16px;">
+            <div id="fameStageSumAcc" style="font-size:2.4rem; font-weight:900; color:var(--success);">0%</div>
+            <div style="font-size:0.9rem; font-weight:700; color:var(--success);">Accuracy</div>
+          </div>
+          <div style="background:#FFFBEB; border:2px solid #FCD34D; border-radius:16px; padding:16px;">
+            <div id="fameStageSumAnswered" style="font-size:2.4rem; font-weight:900; color:#B45309;">0</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#D97706;">Answered</div>
+          </div>
+        </div>
+        <p id="fameStageSaveMsg" style="font-size:1rem; font-weight:700; color:var(--primary-blue); margin-bottom:20px;"></p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" style="width:auto; padding:14px 26px; font-size:1.05rem;" onclick="prepareNextFameStageContestant()">
+            Next Contestant →
+          </button>
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:14px 26px; font-size:1.05rem; margin-top:0;" onclick="closeFameStageOverlay()">
+            Back to Display / Admin
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- =================================================================== -->
     <!-- ADMIN PORTAL VIEWS                                                  -->
     <!-- =================================================================== -->
@@ -1496,6 +1994,7 @@
         <button class="admin-subtab" id="subtabWsControl" onclick="switchAdminSubtab('wsControl')">Word Puzzle Control</button>
         <button class="admin-subtab" id="subtabAddSingle" onclick="switchAdminSubtab('single')">+ Quiz Question</button>
         <button class="admin-subtab" id="subtabManageQ" onclick="switchAdminSubtab('manageQ')">All Questions (<span id="totalQCount">0</span>)</button>
+        <button class="admin-subtab" id="subtabFameControl" onclick="switchAdminSubtab('fameControl')">⚡ 30s Fame Control</button>
         <button class="admin-subtab" id="subtabFullLb" onclick="switchAdminSubtab('fullLb')">Leaderboards</button>
         <button class="admin-subtab" id="subtabTvSettings" onclick="switchAdminSubtab('tvSettings')">📺 Public Display</button>
       </div>
@@ -1673,6 +2172,61 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       </div>
 
 
+
+      <!-- ADMIN PANEL: 30 SECONDS OF FAME CONTROL -->
+      <div id="adminPanelFameControl" class="hidden">
+        <div class="ws-control-card" style="border-color:#FCD34D; background:#FFFBEB;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <strong style="color:#92400E; font-size:1rem;">30 Seconds of Fame Status:</strong>
+              <span id="adminFameStatusBadge" class="status-pill closed" style="margin-left:6px;">LOCKED</span>
+            </div>
+            <span class="badge-pill" id="adminFameQCountBadge">0 Questions</span>
+          </div>
+
+          <p style="font-size:0.84rem; color:#78350F; margin-bottom:12px; line-height:1.45;">
+            When <strong>LIVE</strong>, regular users see the <strong>⚡ 30s Fame</strong> tab for self-play. When <strong>LOCKED</strong>, it stays hidden from players (Stage mode can still be launched by Admin).
+          </p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="btn btn-success" style="flex:1; min-width:160px;" onclick="adminSetFameEnabled(true)">🟢 Turn ON (Go Live)</button>
+            <button type="button" class="btn btn-primary" style="flex:1; min-width:160px; background:var(--danger);" onclick="adminSetFameEnabled(false)">🔒 Turn OFF (Hide)</button>
+            <button type="button" class="fame-tv-stage-btn" style="flex:1; min-width:190px; padding:12px;" onclick="openFameStageOverlay()">🎤 Launch Stage Mode</button>
+          </div>
+
+          <div style="border-top:1px solid #FDE68A; padding-top:12px;">
+            <label style="display:block; font-size:0.85rem; font-weight:800; color:#92400E; margin-bottom:6px;">
+              Display Screen Leaderboard Source Toggle (Top 10):
+            </label>
+            <div class="fame-toggle-group">
+              <button type="button" class="fame-toggle-btn active" id="btnFameSrcStage" onclick="adminSetFameLeaderboardSource('stage_admin')">🎤 Stage / Admin-Registered</button>
+              <button type="button" class="fame-toggle-btn" id="btnFameSrcSelf" onclick="adminSetFameLeaderboardSource('self_play')">📱 Self-Play (All Users)</button>
+            </div>
+            <p id="adminFameSourceSavedMsg" style="margin-top:8px; font-size:0.8rem; font-weight:700; color:var(--success);"></p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--dark-blue); margin-bottom:8px;">Upload 30 Seconds of Fame Question Bank (.docx)</h3>
+        <div class="format-guide">
+          <strong>Isolated Question Bank:</strong> Uploaded questions go strictly into <code>fame_questions</code> and never mix with Quiz or Puzzle.
+          Mark the correct option with an asterisk <strong>*</strong> at either the <strong>front</strong> or <strong>end</strong> (e.g., <code>*B) Accra</code>, <code>B) Accra *</code>, <code>B. Accra *</code>, or <code>* Accra</code>).
+        </div>
+
+        <div class="bank-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:var(--dark-blue);">📄 Upload Word Document (.docx)</strong>
+            <span class="badge-pill" id="fameBankSlotCount">0 Questions</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="file" id="fameDocxInput" accept=".docx" onchange="handleFameDocxUpload(event)" style="flex:1; font-size:0.85rem;" />
+            <button type="button" class="btn-danger-outline" onclick="clearFameQuestions()">Clear Fame Bank</button>
+          </div>
+          <div id="fameDocxValidationReport" style="margin-top:10px; font-size:0.82rem;"></div>
+        </div>
+
+        <div id="adminFameQuestionsList" style="max-height:300px; overflow-y:auto; margin-top:12px;"></div>
+      </div>
+
       <!-- ADMIN PANEL 6: PUBLIC DISPLAY CUSTOMIZATION (SPEED MESSAGE & TOP N) -->
       <div id="adminPanelTvSettings" class="hidden">
         <div class="ws-control-card">
@@ -1754,6 +2308,21 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
           </div>
           <div id="adminFullWsLeaderboardList" style="max-height: 240px; overflow-y: auto;"></div>
         </div>
+
+        <div style="border-top: 2px solid #E2E8F0; padding-top: 16px; margin-top: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.92rem; font-weight:700; color:var(--dark-blue);">⚡ 30 Seconds of Fame — All Runs</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <select id="adminFameLbFilter" onchange="loadAdminFullLeaderboards()" style="padding:5px 8px; border-radius:8px; border:1px solid var(--border-color); font-size:0.78rem;">
+                <option value="all">All Sources</option>
+                <option value="stage_admin">Stage Only</option>
+                <option value="self_play">Self-Play Only</option>
+              </select>
+              <button type="button" class="btn-danger-outline" onclick="clearEntireFameLeaderboard()">Clear Fame Scores</button>
+            </div>
+          </div>
+          <div id="adminFullFameLeaderboardList" style="max-height: 260px; overflow-y: auto;"></div>
+        </div>
       </div>
     </section>
 
@@ -1778,6 +2347,9 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         </div>
 
         <div class="tv-controls-right">
+          <button type="button" class="fame-tv-stage-btn hidden" id="tvFameStageBtn" onclick="openFameStageOverlay()">
+            ⚡ Play 30s of Fame (Stage)
+          </button>
           <span class="live-pulse-badge">
             <span class="live-dot"></span>
             <span>LIVE AUTO-SYNC</span>
@@ -1803,7 +2375,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         </div>
       </div>
 
-      <div class="tv-main-grid">
+      <div class="tv-main-grid-3">
         <!-- Left Column: Quiz Leaderboard -->
         <div class="tv-board-col">
           <div class="tv-board-header">
@@ -1829,6 +2401,21 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
           </div>
           <div class="lb-list" id="tvWsLeaderboardList">
             <p style="text-align:center;color:var(--text-muted);padding:20px;">Loading puzzle standings...</p>
+          </div>
+        </div>
+
+
+        <!-- Third Column: 30 Seconds of Fame Top 10 -->
+        <div class="tv-board-col" id="tvFameBoardCol">
+          <div class="tv-board-header">
+            <div>
+              <div class="tv-board-title">⚡ 30s Fame Top 10</div>
+              <div class="tv-board-sub" id="tvFameSourceSub">Stage / Admin-registered</div>
+            </div>
+            <span class="badge-pill" id="tvFameCountBadge">0 Players</span>
+          </div>
+          <div class="lb-list" id="tvFameLeaderboardList">
+            <p style="text-align:center;color:var(--text-muted);padding:20px;">Loading 30s Fame standings...</p>
           </div>
         </div>
 
@@ -2275,13 +2862,14 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       [
         "viewRegister", "viewQuiz", "viewResults", "viewLeaderboard",
         "viewWsLobby", "viewWsBoard", "viewWsResults", "viewWsLeaderboard",
+        "viewFameLobby", "viewFameSelfGame", "viewFameResults", "viewFameLeaderboard",
         "viewAdminLogin", "viewAdminDashboard", "viewPublicTvDisplay"
       ].forEach((id) => document.getElementById(id).classList.add("hidden"));
     }
 
     function switchTab(tab) {
       document.getElementById("mainNavTabs").classList.remove("hidden");
-      ["tabQuiz", "tabQuizLb", "tabWordSearch", "tabWsLb"].forEach((id) =>
+      ["tabQuiz", "tabQuizLb", "tabWordSearch", "tabWsLb", "tabFame", "tabFameLb"].forEach((id) =>
         document.getElementById(id).classList.remove("active")
       );
       hideAllViews();
@@ -2313,6 +2901,18 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         document.getElementById("tabWsLb").classList.add("active");
         document.getElementById("viewWsLeaderboard").classList.remove("hidden");
         loadWsLeaderboard();
+      } else if (tab === "fame") {
+        document.getElementById("tabFame").classList.add("active");
+        if (fameActive && fameSource === "self_play") {
+          document.getElementById("viewFameSelfGame").classList.remove("hidden");
+        } else {
+          document.getElementById("viewFameLobby").classList.remove("hidden");
+          syncFameState(false);
+        }
+      } else if (tab === "fameLb") {
+        document.getElementById("tabFameLb").classList.add("active");
+        document.getElementById("viewFameLeaderboard").classList.remove("hidden");
+        loadFameLeaderboard();
       }
     }
 
@@ -3214,10 +3814,10 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
     }
 
     function switchAdminSubtab(subtab) {
-      ["subtabQuizControl", "subtabWsControl", "subtabAddSingle", "subtabManageQ", "subtabFullLb", "subtabTvSettings"].forEach((id) =>
+      ["subtabQuizControl", "subtabWsControl", "subtabAddSingle", "subtabManageQ", "subtabFameControl", "subtabFullLb", "subtabTvSettings"].forEach((id) =>
         document.getElementById(id).classList.remove("active")
       );
-      ["adminPanelQuizControl", "adminPanelWsControl", "adminPanelSingle", "adminPanelManageQ", "adminPanelFullLb", "adminPanelTvSettings"].forEach((id) =>
+      ["adminPanelQuizControl", "adminPanelWsControl", "adminPanelSingle", "adminPanelManageQ", "adminPanelFameControl", "adminPanelFullLb", "adminPanelTvSettings"].forEach((id) =>
         document.getElementById(id).classList.add("hidden")
       );
 
@@ -3236,6 +3836,10 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         document.getElementById("subtabManageQ").classList.add("active");
         document.getElementById("adminPanelManageQ").classList.remove("hidden");
         renderAdminQuestionsList();
+      } else if (subtab === "fameControl") {
+        document.getElementById("subtabFameControl").classList.add("active");
+        document.getElementById("adminPanelFameControl").classList.remove("hidden");
+        refreshAdminFameControlPanel();
       } else if (subtab === "fullLb") {
         document.getElementById("subtabFullLb").classList.add("active");
         document.getElementById("adminPanelFullLb").classList.remove("hidden");
@@ -4034,6 +4638,9 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
           wsListEl.appendChild(item);
         });
       }
+
+      // Also refresh 30 Seconds of Fame Top 10 on TV Display
+      await refreshTvFameLeaderboard(limitN);
     }
 
     // Reliable 100% Scannable QR Code Renderer for Public Display Board
@@ -4289,6 +4896,770 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       }
       return msg.slice(data.length);
     }
+
+
+    // =========================================================================
+    // 8. MODE 3: 30 SECONDS OF FAME (ADMIN-GATED, STAGE & SELF-PLAY, .DOCX)
+    // =========================================================================
+    const FAME_DURATION_MS = 30000;
+    let fameSettings = {
+      is_enabled: false,
+      leaderboard_source: "stage_admin",
+      active_stage_player: "",
+      stage_player_locked: false
+    };
+    let fameQuestionsPool = [];
+    let fameActive = false;
+    let fameSource = "self_play"; // 'self_play' | 'stage_admin'
+    let famePlayerName = "";
+    let famePlayerEmail = "";
+    let fameRoundQuestions = [];
+    let fameCurrentIdx = 0;
+    let fameScore = 0;
+    let fameAnswered = 0;
+    let fameBreakdown = [];
+    let fameStartMs = 0;
+    let fameLastQMs = 0;
+    let fameRafId = null;
+    let fameTimerLastText = "";
+
+    function applyFameVisibilityToNav() {
+      const tabFame = document.getElementById("tabFame");
+      const tabFameLb = document.getElementById("tabFameLb");
+      const tvStageBtn = document.getElementById("tvFameStageBtn");
+      const enabled = Boolean(fameSettings.is_enabled);
+      if (tabFame) tabFame.classList.toggle("hidden", !enabled);
+      if (tabFameLb) tabFameLb.classList.toggle("hidden", !enabled);
+      if (tvStageBtn) tvStageBtn.classList.toggle("hidden", !enabled && !isAdminLoggedIn);
+    }
+
+    async function syncFameState(showAlertIfClosed) {
+      if (!supabaseClient) {
+        applyFameVisibilityToNav();
+        return;
+      }
+      try {
+        const { data } = await supabaseClient
+          .from("fame_settings")
+          .select("*")
+          .eq("id", 1)
+          .single();
+        if (data) {
+          fameSettings = {
+            is_enabled: Boolean(data.is_enabled),
+            leaderboard_source: data.leaderboard_source === "self_play" ? "self_play" : "stage_admin",
+            active_stage_player: data.active_stage_player || "",
+            stage_player_locked: Boolean(data.stage_player_locked)
+          };
+        }
+      } catch (e) {
+        console.warn("fame_settings sync fallback:", e);
+      }
+
+      applyFameVisibilityToNav();
+
+      const closedEl = document.getElementById("fameClosedPanel");
+      const openEl = document.getElementById("fameOpenPanel");
+      if (closedEl && openEl) {
+        if (fameSettings.is_enabled) {
+          closedEl.classList.add("hidden");
+          openEl.classList.remove("hidden");
+        } else {
+          openEl.classList.add("hidden");
+          closedEl.classList.remove("hidden");
+          if (showAlertIfClosed) {
+            alert("30 Seconds of Fame is currently locked by the Admin.");
+          }
+        }
+      }
+    }
+
+    async function syncFameQuestions() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from("fame_questions")
+          .select("*")
+          .eq("is_active", true)
+          .order("created_at", { ascending: false });
+        if (!error && data) {
+          fameQuestionsPool = data.map((r) => ({
+            id: r.id,
+            q: r.question_text,
+            options: Array.isArray(r.options) ? r.options : [],
+            answer: typeof r.correct_index === "number" ? r.correct_index : 0
+          })).filter((item) => item.options.length === 4);
+        }
+      } catch (e) {
+        console.warn("fame_questions sync error:", e);
+      }
+      const badge1 = document.getElementById("adminFameQCountBadge");
+      const badge2 = document.getElementById("fameBankSlotCount");
+      if (badge1) badge1.textContent = `${fameQuestionsPool.length} Questions`;
+      if (badge2) badge2.textContent = `${fameQuestionsPool.length} Questions`;
+    }
+
+    // Flexible .docx parser for 30 Seconds of Fame (* at front OR end of option)
+    function parseFameQuestionsFromText(rawText) {
+      const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
+      const valid = [];
+      const errors = [];
+
+      let currentQ = null;
+      let currentOpts = [];
+      let correctIdx = -1;
+      let blockStartLine = 0;
+
+      const prefixOptRegex = /^(\*\s*)?([A-Da-d][\.\)\:\-]\s*)(.+)$/;
+      const bareStarRegex = /^\*\s*(.+)$/;
+
+      const flushBlock = () => {
+        if (!currentQ && currentOpts.length === 0) return;
+        if (!currentQ) {
+          errors.push(`Line ${blockStartLine}: Options found without a question.`);
+        } else if (currentOpts.length !== 4) {
+          errors.push(`"${currentQ.slice(0, 48)}..." has ${currentOpts.length} option(s) (expected exactly 4).`);
+        } else if (correctIdx < 0 || correctIdx > 3) {
+          errors.push(`"${currentQ.slice(0, 48)}..." is missing an asterisk (*) on the correct option.`);
+        } else {
+          valid.push({
+            question_text: currentQ,
+            options: currentOpts,
+            correct_index: correctIdx,
+            is_active: true
+          });
+        }
+        currentQ = null;
+        currentOpts = [];
+        correctIdx = -1;
+      };
+
+      lines.forEach((line, idx) => {
+        const lineNo = idx + 1;
+        const m = line.match(prefixOptRegex);
+        const bareStar = !m && currentQ && currentOpts.length < 4 ? line.match(bareStarRegex) : null;
+
+        if (m && currentQ) {
+          const hasFrontStar = Boolean(m[1]);
+          let body = m[3].trim();
+          let hasEndStar = false;
+          if (body.endsWith("*")) {
+            hasEndStar = true;
+            body = body.slice(0, -1).trim();
+          }
+          if (body.startsWith("*")) {
+            body = body.slice(1).trim();
+          }
+          if (hasFrontStar || hasEndStar) {
+            if (correctIdx !== -1) {
+              errors.push(`Line ${lineNo}: Multiple asterisks (*) found in "${currentQ.slice(0, 36)}...". Using latest.`);
+            }
+            correctIdx = currentOpts.length;
+          }
+          currentOpts.push(body);
+          if (currentOpts.length === 4) flushBlock();
+        } else if (bareStar) {
+          const body = bareStar[1].replace(/\*$/, "").trim();
+          correctIdx = currentOpts.length;
+          currentOpts.push(body);
+          if (currentOpts.length === 4) flushBlock();
+        } else {
+          if (currentQ && currentOpts.length > 0) flushBlock();
+          blockStartLine = lineNo;
+          currentQ = line.replace(/^(Q?\d+[\.\)\:\-]\s*)/i, "").trim();
+          currentOpts = [];
+          correctIdx = -1;
+        }
+      });
+
+      flushBlock();
+      return { valid, errors };
+    }
+
+    function handleFameDocxUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reportEl = document.getElementById("fameDocxValidationReport");
+      if (reportEl) reportEl.innerHTML = `<span style="color:var(--primary-blue);">Parsing "${escapeHtml(file.name)}"...</span>`;
+
+      const reader = new FileReader();
+      reader.onload = function (loadEvent) {
+        mammoth.extractRawText({ arrayBuffer: loadEvent.target.result })
+          .then(async function (result) {
+            const { valid, errors } = parseFameQuestionsFromText(result.value);
+            let reportHtml = "";
+            if (errors.length > 0) {
+              reportHtml += `<div style="background:var(--danger-bg); border:1px solid #FCA5A5; color:var(--danger); padding:8px 10px; border-radius:8px; margin-bottom:8px;"><strong>${errors.length} validation warning(s):</strong><ul style="margin:4px 0 0 18px;">${errors.slice(0, 8).map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul></div>`;
+            }
+            if (valid.length === 0) {
+              reportHtml += `<div style="color:var(--danger); font-weight:700;">No valid 4-option questions found. Please check your formatting.</div>`;
+              if (reportEl) reportEl.innerHTML = reportHtml;
+              return;
+            }
+            if (!confirm(`Found ${valid.length} valid questions in "${file.name}". Upload to 30 Seconds of Fame bank?`)) {
+              if (reportEl) reportEl.innerHTML = reportHtml;
+              return;
+            }
+            if (supabaseClient) {
+              const rows = valid.map((q) => ({ ...q, source_filename: file.name }));
+              const { error } = await supabaseClient.from("fame_questions").insert(rows);
+              if (error) {
+                reportHtml += `<div style="color:var(--danger); font-weight:700;">Supabase insert error: ${escapeHtml(error.message)}</div>`;
+              } else {
+                reportHtml += `<div style="background:var(--success-bg); border:1px solid #86EFAC; color:var(--success); padding:8px 10px; border-radius:8px; font-weight:700;">✓ Uploaded ${valid.length} questions to 30 Seconds of Fame!</div>`;
+                event.target.value = "";
+                await refreshAdminFameControlPanel();
+              }
+            }
+            if (reportEl) reportEl.innerHTML = reportHtml;
+          })
+          .catch((err) => {
+            if (reportEl) reportEl.innerHTML = `<span style="color:var(--danger);">Could not read .docx file.</span>`;
+            console.error(err);
+          });
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    async function clearFameQuestions() {
+      if (!confirm("Delete ALL questions from the 30 Seconds of Fame bank?")) return;
+      if (supabaseClient) {
+        await supabaseClient.from("fame_questions").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        await refreshAdminFameControlPanel();
+      }
+    }
+
+    async function adminSetFameEnabled(enabled) {
+      fameSettings.is_enabled = enabled;
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from("fame_settings")
+          .upsert({ id: 1, is_enabled: enabled, leaderboard_source: fameSettings.leaderboard_source, updated_at: new Date().toISOString() });
+        if (error) {
+          alert("Error updating 30 Seconds of Fame status. Ensure the fame_settings table migration has been run.");
+          console.error(error);
+          return;
+        }
+      }
+      applyFameVisibilityToNav();
+      refreshAdminFameControlPanel();
+    }
+
+    async function adminSetFameLeaderboardSource(src) {
+      fameSettings.leaderboard_source = src === "self_play" ? "self_play" : "stage_admin";
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from("fame_settings")
+          .upsert({ id: 1, is_enabled: fameSettings.is_enabled, leaderboard_source: fameSettings.leaderboard_source, updated_at: new Date().toISOString() });
+        if (error) {
+          alert("Error saving leaderboard source.");
+          console.error(error);
+          return;
+        }
+      }
+      const msg = document.getElementById("adminFameSourceSavedMsg");
+      if (msg) {
+        msg.textContent = `✓ Display screen now shows: ${fameSettings.leaderboard_source === "stage_admin" ? "Stage / Admin-Registered" : "Self-Play (All Users)"} Top 10.`;
+      }
+      updateAdminFameToggleUI();
+      refreshTvFameLeaderboard(getTvDisplaySettings().topLimit);
+    }
+
+    function updateAdminFameToggleUI() {
+      const btnStage = document.getElementById("btnFameSrcStage");
+      const btnSelf = document.getElementById("btnFameSrcSelf");
+      if (btnStage) btnStage.classList.toggle("active", fameSettings.leaderboard_source === "stage_admin");
+      if (btnSelf) btnSelf.classList.toggle("active", fameSettings.leaderboard_source === "self_play");
+    }
+
+    async function refreshAdminFameControlPanel() {
+      await Promise.all([syncFameState(false), syncFameQuestions()]);
+      const badge = document.getElementById("adminFameStatusBadge");
+      if (badge) {
+        badge.textContent = fameSettings.is_enabled ? "OPEN (LIVE)" : "LOCKED";
+        badge.className = "status-pill " + (fameSettings.is_enabled ? "open" : "closed");
+      }
+      updateAdminFameToggleUI();
+
+      const listEl = document.getElementById("adminFameQuestionsList");
+      if (!listEl) return;
+      if (fameQuestionsPool.length === 0) {
+        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:12px;">No questions uploaded yet for 30 Seconds of Fame.</p>`;
+        return;
+      }
+      listEl.innerHTML = fameQuestionsPool.slice(0, 60).map((item, idx) => `
+        <div class="admin-q-item">
+          <div style="font-size:0.84rem; flex:1;">
+            <strong>${idx + 1}. ${escapeHtml(item.q)}</strong>
+            <div style="color:var(--success); font-size:0.78rem; margin-top:2px;">✓ ${escapeHtml(item.options[item.answer] || "")}</div>
+          </div>
+          <button class="btn-danger-outline" onclick="deleteFameQuestion('${item.id}')">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    async function deleteFameQuestion(id) {
+      if (!confirm("Remove this question?")) return;
+      if (supabaseClient) {
+        await supabaseClient.from("fame_questions").delete().eq("id", id);
+        await refreshAdminFameControlPanel();
+      }
+    }
+
+    // ---- Shared 30-second countdown loop (rAF for crisp, low-overhead timing) ----
+    function stopFameTimer() {
+      if (fameRafId) {
+        cancelAnimationFrame(fameRafId);
+        fameRafId = null;
+      }
+    }
+
+    function startFameCountdown() {
+      stopFameTimer();
+      fameStartMs = performance.now();
+      fameLastQMs = fameStartMs;
+      fameTimerLastText = "";
+
+      const tick = () => {
+        if (!fameActive) return;
+        const elapsed = performance.now() - fameStartMs;
+        const remaining = Math.max(0, FAME_DURATION_MS - elapsed);
+        const secText = (remaining / 1000).toFixed(1) + "s";
+        const pct = (remaining / FAME_DURATION_MS) * 100;
+
+        if (secText !== fameTimerLastText) {
+          fameTimerLastText = secText;
+          if (fameSource === "stage_admin") {
+            const td = document.getElementById("fameStageTimerDisplay");
+            if (td) {
+              td.textContent = secText;
+              td.classList.toggle("urgent", remaining <= 7000);
+            }
+          } else {
+            const td = document.getElementById("fameSelfTimerBadge");
+            if (td) td.textContent = secText;
+          }
+        }
+
+        if (fameSource === "stage_admin") {
+          const pf = document.getElementById("fameStageProgressFill");
+          if (pf) pf.style.width = `${pct}%`;
+        } else {
+          const pf = document.getElementById("fameSelfProgressBar");
+          if (pf) pf.style.width = `${pct}%`;
+        }
+
+        if (remaining <= 0) {
+          finishFameRun();
+          return;
+        }
+        fameRafId = requestAnimationFrame(tick);
+      };
+      fameRafId = requestAnimationFrame(tick);
+    }
+
+    function prepareFameRoundQuestions() {
+      return shuffleArray(fameQuestionsPool).map((item) => {
+        const correctText = item.options[item.answer];
+        const shuffledOpts = shuffleArray(item.options);
+        return {
+          q: item.q,
+          options: shuffledOpts,
+          answer: shuffledOpts.indexOf(correctText)
+        };
+      });
+    }
+
+    // ---- Self-play flow ----
+    async function handleStartFameSelfPlay(event) {
+      event.preventDefault();
+      const name = document.getElementById("fameSelfName").value.trim();
+      const email = document.getElementById("fameSelfEmail").value.trim().toLowerCase();
+      if (!name) return;
+
+      const btn = document.getElementById("startFameSelfBtn");
+      btn.disabled = true;
+      btn.textContent = "Loading...";
+      await Promise.all([syncFameState(false), syncFameQuestions()]);
+      btn.disabled = false;
+      btn.textContent = "⚡ Start 30-Second Run";
+
+      if (!fameSettings.is_enabled) {
+        alert("30 Seconds of Fame is currently locked.");
+        return;
+      }
+      if (fameQuestionsPool.length === 0) {
+        alert("No questions uploaded yet for 30 Seconds of Fame. Please notify the Admin.");
+        return;
+      }
+
+      fameSource = "self_play";
+      famePlayerName = name;
+      famePlayerEmail = email;
+      fameRoundQuestions = prepareFameRoundQuestions();
+      fameCurrentIdx = 0;
+      fameScore = 0;
+      fameAnswered = 0;
+      fameBreakdown = [];
+      fameActive = true;
+
+      hideAllViews();
+      document.getElementById("viewFameSelfGame").classList.remove("hidden");
+      renderFameCurrentQuestion();
+      startFameCountdown();
+    }
+
+    // ---- Stage / Admin-registered flow ----
+    async function openFameStageOverlay() {
+      await syncFameQuestions();
+      document.getElementById("fameStageOverlay").classList.remove("hidden");
+      prepareNextFameStageContestant();
+    }
+
+    function closeFameStageOverlay() {
+      stopFameTimer();
+      fameActive = false;
+      document.getElementById("fameStageOverlay").classList.add("hidden");
+    }
+
+    function prepareNextFameStageContestant() {
+      stopFameTimer();
+      fameActive = false;
+      document.getElementById("fameStageSetupBox").classList.remove("hidden");
+      document.getElementById("fameStagePlayBox").classList.add("hidden");
+      document.getElementById("fameStageSummaryBox").classList.add("hidden");
+      document.getElementById("fameStageSetupMsg").textContent = "";
+      document.getElementById("fameStageNameInput").value = "";
+      document.getElementById("fameStageTimerDisplay").textContent = "30.0s";
+      document.getElementById("fameStageTimerDisplay").classList.remove("urgent");
+      document.getElementById("fameStageProgressFill").style.width = "100%";
+      document.getElementById("fameStagePlayerLockBadge").textContent = "Contestant: Waiting to Register";
+      setTimeout(() => document.getElementById("fameStageNameInput").focus(), 40);
+    }
+
+    async function lockAndStartFameStageRun() {
+      const name = document.getElementById("fameStageNameInput").value.trim();
+      const msgEl = document.getElementById("fameStageSetupMsg");
+      if (!name) {
+        msgEl.textContent = "Please enter the contestant's name first.";
+        return;
+      }
+      if (fameQuestionsPool.length === 0) {
+        await syncFameQuestions();
+      }
+      if (fameQuestionsPool.length === 0) {
+        msgEl.textContent = "No questions uploaded yet! Upload a .docx file in Admin → 30s Fame Control.";
+        return;
+      }
+
+      fameSource = "stage_admin";
+      famePlayerName = name;
+      famePlayerEmail = "";
+      fameRoundQuestions = prepareFameRoundQuestions();
+      fameCurrentIdx = 0;
+      fameScore = 0;
+      fameAnswered = 0;
+      fameBreakdown = [];
+      fameActive = true;
+
+      if (supabaseClient) {
+        supabaseClient.from("fame_settings").upsert({
+          id: 1,
+          is_enabled: fameSettings.is_enabled,
+          leaderboard_source: fameSettings.leaderboard_source,
+          active_stage_player: name,
+          stage_player_locked: true,
+          updated_at: new Date().toISOString()
+        }).then(() => {});
+      }
+
+      document.getElementById("fameStagePlayerLockBadge").textContent = `🔒 ${name}`;
+      document.getElementById("fameStageSetupBox").classList.add("hidden");
+      document.getElementById("fameStageSummaryBox").classList.add("hidden");
+      document.getElementById("fameStagePlayBox").classList.remove("hidden");
+
+      renderFameCurrentQuestion();
+      startFameCountdown();
+    }
+
+    function renderFameCurrentQuestion() {
+      const q = fameRoundQuestions[fameCurrentIdx];
+      if (!q) {
+        finishFameRun();
+        return;
+      }
+      const letters = ["A", "B", "C", "D"];
+      if (fameSource === "stage_admin") {
+        document.getElementById("fameStageQCounter").textContent = `Question ${fameCurrentIdx + 1}`;
+        document.getElementById("fameStageScoreLive").textContent = `Score: ${fameScore}`;
+        document.getElementById("fameStageQuestionText").textContent = q.q;
+        const container = document.getElementById("fameStageOptionsContainer");
+        container.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fame-opt-btn";
+          btn.innerHTML = `<span class="fame-opt-letter">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
+          btn.onclick = () => handleFameOptionClick(i);
+          container.appendChild(btn);
+        });
+      } else {
+        document.getElementById("fameSelfScoreBadge").textContent = `Score: ${fameScore} • Q: ${fameCurrentIdx + 1}`;
+        document.getElementById("fameSelfQuestionText").textContent = q.q;
+        const container = document.getElementById("fameSelfOptionsContainer");
+        container.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "fame-self-opt";
+          btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
+          btn.onclick = () => handleFameOptionClick(i);
+          container.appendChild(btn);
+        });
+      }
+    }
+
+    // Instant advance on click — zero Submit/Next button delay
+    function handleFameOptionClick(selectedIdx) {
+      if (!fameActive) return;
+      const now = performance.now();
+      const responseMs = Math.max(1, Math.round(now - fameLastQMs));
+      fameLastQMs = now;
+
+      const q = fameRoundQuestions[fameCurrentIdx];
+      const isCorrect = selectedIdx === q.answer;
+      fameAnswered++;
+      if (isCorrect) fameScore++;
+
+      fameBreakdown.push({
+        q: q.q,
+        chosen: q.options[selectedIdx],
+        correct: q.options[q.answer],
+        ok: isCorrect,
+        ms: responseMs
+      });
+
+      fameCurrentIdx++;
+      if (fameCurrentIdx >= fameRoundQuestions.length) {
+        finishFameRun();
+      } else {
+        renderFameCurrentQuestion();
+      }
+    }
+
+    async function finishFameRun() {
+      if (!fameActive) return;
+      fameActive = false;
+      stopFameTimer();
+
+      const durationMs = Math.min(FAME_DURATION_MS, Math.max(1, Math.round(performance.now() - fameStartMs)));
+      const accuracy = fameAnswered > 0 ? Math.round((fameScore / fameAnswered) * 100) : 0;
+      const avgResponseMs = fameAnswered > 0 ? Math.round(durationMs / fameAnswered) : 0;
+
+      const payload = {
+        player_name: famePlayerName,
+        source: fameSource,
+        score: fameScore,
+        questions_answered: fameAnswered,
+        correct_count: fameScore,
+        duration_ms: durationMs,
+        avg_response_ms: avgResponseMs,
+        breakdown: fameBreakdown
+      };
+
+      if (fameSource === "stage_admin") {
+        document.getElementById("fameStagePlayBox").classList.add("hidden");
+        document.getElementById("fameStageSummaryBox").classList.remove("hidden");
+        document.getElementById("fameStageSumName").textContent = famePlayerName;
+        document.getElementById("fameStageSumScore").textContent = fameScore;
+        document.getElementById("fameStageSumAcc").textContent = `${accuracy}%`;
+        document.getElementById("fameStageSumAnswered").textContent = fameAnswered;
+        const msgEl = document.getElementById("fameStageSaveMsg");
+        msgEl.textContent = "Recording stage result...";
+        if (supabaseClient) {
+          const { error } = await supabaseClient.from("fame_runs").insert([payload]);
+          msgEl.textContent = error
+            ? "Could not save run. Check Supabase fame_runs policy."
+            : "✓ Recorded under Stage / Admin-Registered Leaderboard!";
+          refreshTvFameLeaderboard(getTvDisplaySettings().topLimit);
+        }
+      } else {
+        hideAllViews();
+        document.getElementById("viewFameResults").classList.remove("hidden");
+        document.getElementById("fameResScore").textContent = fameScore;
+        document.getElementById("fameResPlayerName").textContent = famePlayerName;
+        document.getElementById("fameResSourceLabel").textContent = "Self-Play • 30 Seconds of Fame";
+        document.getElementById("fameResAccuracy").textContent = `${accuracy}%`;
+        document.getElementById("fameResAnswered").textContent = fameAnswered;
+        document.getElementById("fameResAvgTime").textContent = `${(avgResponseMs / 1000).toFixed(1)}s`;
+        const msgEl = document.getElementById("fameSaveStatusMsg");
+        msgEl.textContent = "Saving your run...";
+        if (supabaseClient) {
+          const { error } = await supabaseClient.from("fame_runs").insert([payload]);
+          msgEl.textContent = error
+            ? "Could not save run. Check Supabase fame_runs policy."
+            : "✓ Your speed-run is live on the 30 Seconds of Fame leaderboard!";
+        }
+        const bc = document.getElementById("fameBreakdownContainer");
+        if (bc) {
+          const missed = fameBreakdown.filter((b) => !b.ok);
+          if (missed.length === 0 && fameAnswered > 0) {
+            bc.innerHTML = `<div class="perfect-banner">Masha'Allah! 100% Accuracy!</div>`;
+          } else if (missed.length > 0) {
+            bc.innerHTML = `<div class="mistakes-section"><div class="mistakes-title">Quick Review (${missed.length} Missed)</div>` +
+              missed.map((m, i) => `
+                <div class="mistake-card">
+                  <div class="mistake-q">${escapeHtml(m.q)}</div>
+                  <div class="mistake-ans-wrong">✗ ${escapeHtml(m.chosen)} (${(m.ms / 1000).toFixed(1)}s)</div>
+                  <div class="mistake-ans-correct">✓ ${escapeHtml(m.correct)}</div>
+                </div>
+              `).join("") + `</div>`;
+          } else {
+            bc.innerHTML = "";
+          }
+        }
+      }
+    }
+
+    async function loadFameLeaderboard() {
+      const listEl = document.getElementById("fameLeaderboardList");
+      const subEl = document.getElementById("fameLbSourceSub");
+      listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">Fetching Top 10...</p>`;
+      if (!supabaseClient) return;
+
+      await syncFameState(false);
+      const src = fameSettings.leaderboard_source || "stage_admin";
+      if (subEl) {
+        subEl.textContent = src === "stage_admin"
+          ? "Showing Stage / Admin-Registered Top 10"
+          : "Showing Self-Play (All Users) Top 10";
+      }
+
+      const { data, error } = await supabaseClient
+        .from("fame_runs")
+        .select("*")
+        .eq("source", src)
+        .order("score", { ascending: false })
+        .order("duration_ms", { ascending: true })
+        .limit(10);
+
+      if (error || !data || data.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">No 30 Seconds of Fame runs recorded yet for this source.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      data.forEach((row, index) => {
+        const rank = index + 1;
+        const topClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
+        const item = document.createElement("div");
+        item.className = `lb-item ${topClass}`;
+        item.innerHTML = `
+          <div class="lb-rank">${rank}</div>
+          <div class="lb-user">
+            <div class="lb-name">${escapeHtml(row.player_name)}</div>
+            <div class="lb-prof">${row.questions_answered} answered • ${row.accuracy}% accuracy</div>
+          </div>
+          <div class="lb-metrics">
+            <div class="lb-acc">${row.score} pts</div>
+            <div class="lb-time">⚡ ${(row.duration_ms / 1000).toFixed(1)}s</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    async function refreshTvFameLeaderboard(limitN = 10) {
+      const listEl = document.getElementById("tvFameLeaderboardList");
+      const subEl = document.getElementById("tvFameSourceSub");
+      const badgeEl = document.getElementById("tvFameCountBadge");
+      if (!listEl || !supabaseClient) return;
+
+      const src = fameSettings.leaderboard_source || "stage_admin";
+      if (subEl) {
+        subEl.textContent = src === "stage_admin" ? "Stage / Admin-Registered" : "Self-Play (All Users)";
+      }
+
+      const { data, error } = await supabaseClient
+        .from("fame_runs")
+        .select("*")
+        .eq("source", src)
+        .order("score", { ascending: false })
+        .order("duration_ms", { ascending: true })
+        .limit(limitN);
+
+      if (error || !data || data.length === 0) {
+        if (badgeEl) badgeEl.textContent = "0 Ranked";
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">Waiting for first 30s run...</p>`;
+        return;
+      }
+
+      if (badgeEl) badgeEl.textContent = `Top ${data.length}`;
+      listEl.innerHTML = "";
+      data.forEach((row, idx) => {
+        const rank = idx + 1;
+        const topClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
+        const item = document.createElement("div");
+        item.className = `lb-item ${topClass}`;
+        item.innerHTML = `
+          <div class="lb-rank">${rank}</div>
+          <div class="lb-user">
+            <div class="lb-name">${escapeHtml(row.player_name)}</div>
+            <div class="lb-prof">${row.accuracy}% acc • ${row.questions_answered} Qs</div>
+          </div>
+          <div class="lb-metrics">
+            <div class="lb-acc">${row.score} pts</div>
+            <div class="lb-time">⚡ ${(row.duration_ms / 1000).toFixed(1)}s</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    async function clearEntireFameLeaderboard() {
+      if (!confirm("WARNING: Delete ALL 30 Seconds of Fame runs?")) return;
+      if (supabaseClient) {
+        await supabaseClient.from("fame_runs").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        loadAdminFullLeaderboards();
+      }
+    }
+
+    // Hook 30s Fame runs into Admin Full Leaderboards
+    const _origLoadAdminFullLeaderboards = loadAdminFullLeaderboards;
+    loadAdminFullLeaderboards = async function () {
+      await _origLoadAdminFullLeaderboards();
+      const fameContainer = document.getElementById("adminFullFameLeaderboardList");
+      if (!fameContainer || !supabaseClient) return;
+      const filterVal = (document.getElementById("adminFameLbFilter") || {}).value || "all";
+      let query = supabaseClient
+        .from("fame_runs")
+        .select("*")
+        .order("score", { ascending: false })
+        .order("duration_ms", { ascending: true });
+      if (filterVal !== "all") query = query.eq("source", filterVal);
+      const { data } = await query;
+      if (!data || data.length === 0) {
+        fameContainer.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">No 30 Seconds of Fame runs yet.</p>`;
+        return;
+      }
+      fameContainer.innerHTML = data.map((row, idx) => `
+        <div class="lb-item" style="margin-bottom:8px;">
+          <div class="lb-rank">${idx + 1}</div>
+          <div class="lb-user">
+            <div class="lb-name">${escapeHtml(row.player_name)} <span class="fame-source-pill ${row.source === "self_play" ? "self" : ""}">${row.source === "stage_admin" ? "Stage" : "Self-Play"}</span></div>
+            <div class="lb-prof">${row.questions_answered} answered • ${row.accuracy}% accuracy</div>
+          </div>
+          <div class="lb-metrics">
+            <div class="lb-acc">${row.score} pts</div>
+            <div class="lb-time">⚡ ${(row.duration_ms / 1000).toFixed(1)}s</div>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    // Initial sync for 30 Seconds of Fame visibility
+    syncFameState(false);
+    syncFameQuestions();
 
   </script>
 </body>
