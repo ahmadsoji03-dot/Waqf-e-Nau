@@ -1179,7 +1179,7 @@
     }
 
     /* =====================================================================
-       MODE 3: 30 SECONDS OF FAME (SPEED-RUN & STAGE/DISPLAY UI)
+       MODE 3: 60 SECONDS OF FAME (SPEED-RUN & STAGE/DISPLAY UI)
        ===================================================================== */
     .nav-tabs {
       grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -1402,14 +1402,14 @@
 
     .tv-main-grid-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 240px;
-      gap: 14px;
-      align-items: start;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 190px;
+      gap: 10px;
+      align-items: stretch;
     }
 
-    @media (max-width: 1280px) {
+    @media (max-width: 1080px) {
       .tv-main-grid-3 {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .tv-qr-panel {
         grid-column: 1 / -1;
@@ -1417,13 +1417,130 @@
         justify-content: space-around;
         align-items: center;
         text-align: left !important;
+        padding: 10px 14px;
       }
     }
 
-    @media (max-width: 780px) {
-      .tv-main-grid-3 {
-        grid-template-columns: 1fr;
-      }
+    /* Compact Public Display Mode so all 3 leaderboards (1–10) fit side by side on a single screen */
+    body.tv-display-mode {
+      padding: 8px 12px;
+      background: radial-gradient(circle at top, #003b8e 0%, #001c47 100%);
+    }
+
+    body.tv-display-mode .container {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .tv-display-card {
+      padding: 12px 14px 14px;
+      margin-bottom: 8px;
+      border-radius: 14px;
+    }
+
+    .tv-display-card .tv-topbar {
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .tv-display-card .tv-brand-logo {
+      width: 42px;
+      height: 42px;
+      border-width: 2px;
+    }
+
+    .tv-display-card .tv-title {
+      font-size: 1.15rem;
+    }
+
+    .tv-display-card .tv-subtitle {
+      font-size: 0.72rem;
+    }
+
+    .tv-display-card .tv-speed-banner {
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+
+    .tv-display-card .tv-speed-banner h3 {
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .tv-display-card .tv-speed-banner p {
+      font-size: 0.74rem;
+      line-height: 1.25;
+    }
+
+    .tv-display-card .tv-board-col {
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+
+    .tv-display-card .tv-board-header {
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+    }
+
+    .tv-display-card .tv-board-title {
+      font-size: 0.88rem;
+    }
+
+    .tv-display-card .tv-board-sub {
+      font-size: 0.66rem;
+    }
+
+    .tv-display-card .lb-list {
+      gap: 4px;
+    }
+
+    .tv-display-card .lb-item {
+      padding: 4px 8px;
+      border-radius: 8px;
+      gap: 6px;
+    }
+
+    .tv-display-card .lb-rank {
+      width: 22px;
+      height: 22px;
+      font-size: 0.72rem;
+    }
+
+    .tv-display-card .lb-name {
+      font-size: 0.76rem;
+      line-height: 1.15;
+    }
+
+    .tv-display-card .lb-prof {
+      font-size: 0.64rem;
+      line-height: 1.1;
+    }
+
+    .tv-display-card .lb-acc {
+      font-size: 0.78rem;
+      line-height: 1.15;
+    }
+
+    .tv-display-card .lb-time {
+      font-size: 0.64rem;
+      line-height: 1.1;
+    }
+
+    .tv-display-card .tv-qr-panel {
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .tv-display-card .tv-qr-box {
+      padding: 6px;
+    }
+
+    .tv-display-card .tv-qr-box img,
+    .tv-display-card .tv-qr-box canvas {
+      max-width: 120px !important;
+      height: auto !important;
     }
 
     .fame-tv-stage-btn {
@@ -1745,10 +1862,10 @@
 
 
     <!-- =================================================================== -->
-    <!-- MODE 3: 30 SECONDS OF FAME (ADMIN-CONTROLLED SPEED RUN)             -->
+    <!-- MODE 3: 60 SECONDS OF FAME (ADMIN-CONTROLLED SPEED RUN)             -->
     <!-- =================================================================== -->
 
-    <!-- VIEW 3A: 30s OF FAME LOBBY -->
+    <!-- VIEW 3A: 60s OF FAME LOBBY -->
     <section class="card hidden" id="viewFameLobby">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
         <h2 class="form-title" style="margin-bottom:0;">⚡ 60 Seconds of Fame</h2>
@@ -1782,16 +1899,16 @@
             <label for="fameSelfEmail">Email Address (Optional, helps track your best run)</label>
             <input type="email" id="fameSelfEmail" placeholder="e.g., ahmad@gmail.com" />
           </div>
-          <button type="submit" class="btn btn-primary" id="startFameSelfBtn">⚡ Start 30-Second Run</button>
+          <button type="submit" class="btn btn-primary" id="startFameSelfBtn">⚡ Start 60-Second Run</button>
         </form>
       </div>
     </section>
 
-    <!-- VIEW 3B: 30s OF FAME ACTIVE (SELF-PLAY) -->
+    <!-- VIEW 3B: 60s OF FAME ACTIVE (SELF-PLAY) -->
     <section class="card hidden" id="viewFameSelfGame">
       <div class="quiz-status-bar">
         <span class="progress-badge" id="fameSelfScoreBadge">Score: 0 • Q: 1</span>
-        <span class="timer-badge" id="fameSelfTimerBadge" style="font-size:1.25rem; color:var(--danger); border-color:#FCA5A5;">30.0s</span>
+        <span class="timer-badge" id="fameSelfTimerBadge" style="font-size:1.25rem; color:var(--danger); border-color:#FCA5A5;">60.0s</span>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="fameSelfProgressBar" style="width:100%; background:#D97706;"></div>
@@ -1805,7 +1922,7 @@
       </p>
     </section>
 
-    <!-- VIEW 3C: 30s OF FAME RESULTS -->
+    <!-- VIEW 3C: 60s OF FAME RESULTS -->
     <section class="card hidden" id="viewFameResults">
       <div class="result-banner">
         <div class="result-score-circle" style="border-color:#D97706; background:#FFFBEB;">
@@ -1843,7 +1960,7 @@
       <div id="fameBreakdownContainer" style="margin-top:20px;"></div>
     </section>
 
-    <!-- VIEW 3D: 30s OF FAME TOP 10 LEADERBOARD -->
+    <!-- VIEW 3D: 60s OF FAME TOP 10 LEADERBOARD -->
     <section class="card hidden" id="viewFameLeaderboard">
       <div class="lb-header" style="flex-wrap:wrap; gap:10px;">
         <div>
@@ -1861,18 +1978,18 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- STAGE / AUDIENCE OVERLAY FOR 30 SECONDS OF FAME (ADMIN-REGISTERED)  -->
+    <!-- STAGE / AUDIENCE OVERLAY FOR 60 SECONDS OF FAME (ADMIN-REGISTERED)  -->
     <!-- =================================================================== -->
     <div id="fameStageOverlay" class="fame-stage-overlay hidden">
       <div class="fame-stage-topbar">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <span class="fame-stage-badge">⚡ 30 SECONDS OF FAME • STAGE MODE</span>
+          <span class="fame-stage-badge">⚡ 60 SECONDS OF FAME • STAGE MODE</span>
           <span id="fameStagePlayerLockBadge" style="font-size:1rem; font-weight:800; color:#FFFFFF; background:rgba(255,255,255,0.14); padding:7px 14px; border-radius:10px;">
             Contestant: Not Registered
           </span>
         </div>
         <div style="display:flex; align-items:center; gap:12px;">
-          <div id="fameStageTimerDisplay" class="fame-timer-big">30.0s</div>
+          <div id="fameStageTimerDisplay" class="fame-timer-big">60.0s</div>
           <button type="button" class="btn-danger-outline" style="background:rgba(255,255,255,0.12); color:#FFF; border-color:rgba(255,255,255,0.4);" onclick="closeFameStageOverlay()">✕ Exit Stage</button>
         </div>
       </div>
@@ -1898,7 +2015,7 @@
           />
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" style="width:auto; padding:14px 28px; font-size:1.1rem;" onclick="lockAndStartFameStageRun()">
-              🔒 Lock Name & Start 30s Run!
+              🔒 Lock Name & Start 60s Run!
             </button>
           </div>
           <p id="fameStageSetupMsg" style="margin-top:12px; font-weight:700; color:var(--danger);"></p>
@@ -2173,7 +2290,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
 
 
 
-      <!-- ADMIN PANEL: 30 SECONDS OF FAME CONTROL -->
+      <!-- ADMIN PANEL: 60 SECONDS OF FAME CONTROL -->
       <div id="adminPanelFameControl" class="hidden">
         <div class="ws-control-card" style="border-color:#FCD34D; background:#FFFBEB;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -2358,7 +2475,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
 
         <div class="tv-controls-right">
           <button type="button" class="fame-tv-stage-btn hidden" id="tvFameStageBtn" onclick="openFameStageOverlay()">
-            ⚡ Play 30s of Fame (Stage)
+            ⚡ Play 60s of Fame (Stage)
           </button>
           <span class="live-pulse-badge">
             <span class="live-dot"></span>
@@ -5155,7 +5272,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       btn.textContent = "Loading...";
       await Promise.all([syncFameState(false), syncFameQuestions()]);
       btn.disabled = false;
-      btn.textContent = "⚡ Start 30-Second Run";
+      btn.textContent = "⚡ Start 60-Second Run";
 
       if (!fameSettings.is_enabled) {
         alert("60 Seconds of Fame is currently locked.");
@@ -5463,7 +5580,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
 
       if (error || !data || data.length === 0) {
         if (badgeEl) badgeEl.textContent = "0 Ranked";
-        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">Waiting for first 30s run...</p>`;
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">Waiting for first 60s run...</p>`;
         return;
       }
 
