@@ -1493,7 +1493,7 @@
       <button class="nav-tab" id="tabQuizLb" onclick="switchTab('quizLb')">Quiz Top 10</button>
       <button class="nav-tab" id="tabWordSearch" onclick="switchTab('wordSearch')">Word Puzzle</button>
       <button class="nav-tab" id="tabWsLb" onclick="switchTab('wsLb')">Puzzle Top 10</button>
-      <button class="nav-tab hidden" id="tabFame" onclick="switchTab('fame')">⚡ 30s Fame</button>
+      <button class="nav-tab hidden" id="tabFame" onclick="switchTab('fame')">⚡ 60s Fame</button>
       <button class="nav-tab hidden" id="tabFameLb" onclick="switchTab('fameLb')">Fame Top 10</button>
     </div>
 
@@ -1751,16 +1751,16 @@
     <!-- VIEW 3A: 30s OF FAME LOBBY -->
     <section class="card hidden" id="viewFameLobby">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-        <h2 class="form-title" style="margin-bottom:0;">⚡ 30 Seconds of Fame</h2>
+        <h2 class="form-title" style="margin-bottom:0;">⚡ 60 Seconds of Fame</h2>
         <button class="lb-refresh-btn" onclick="syncFameState(true)">↻ Check Status</button>
       </div>
       <p class="form-subtitle">
-        Beat the <strong>30-second countdown</strong>! Tap any option to answer and advance instantly—no Submit or Next button. Speed and accuracy both count!
+        Beat the <strong>60-second countdown</strong>! Tap any option to answer and advance instantly—no Submit or Next button. Speed and accuracy both count!
       </p>
 
       <div id="fameClosedPanel" class="fame-lock-box">
         <div class="ws-lock-icon">🔒</div>
-        <h3 style="color:var(--dark-blue); margin-bottom:6px;">30 Seconds of Fame is Locked</h3>
+        <h3 style="color:var(--dark-blue); margin-bottom:6px;">60 Seconds of Fame is Locked</h3>
         <p style="font-size:0.9rem; color:var(--text-muted); max-width:440px; margin:0 auto 16px; line-height:1.5;">
           This mode is turned on by the Exhibition Admin during live sessions. Listen for the announcement, then tap <strong>Check Status</strong>!
         </p>
@@ -1771,7 +1771,7 @@
 
       <div id="fameOpenPanel" class="hidden">
         <div style="background:var(--success-bg); border:1px solid #86EFAC; color:var(--success); padding:10px 14px; border-radius:10px; font-weight:700; font-size:0.88rem; margin-bottom:16px; text-align:center;">
-          🟢 LIVE NOW! Enter your details to start your 30-second speed run!
+          🟢 LIVE NOW! Enter your details to start your 60-second speed run!
         </div>
         <form id="fameSelfForm" onsubmit="handleStartFameSelfPlay(event)">
           <div class="form-group">
@@ -1847,17 +1847,17 @@
     <section class="card hidden" id="viewFameLeaderboard">
       <div class="lb-header" style="flex-wrap:wrap; gap:10px;">
         <div>
-          <h2 class="form-title" style="margin-bottom:2px;">⚡ 30 Seconds of Fame Top 10</h2>
+          <h2 class="form-title" style="margin-bottom:2px;">⚡ 60 Seconds of Fame Top 10</h2>
           <p style="font-size:0.82rem; color:var(--text-muted);" id="fameLbSourceSub">Showing configured leaderboard source</p>
         </div>
         <button class="lb-refresh-btn" onclick="loadFameLeaderboard()">↻ Refresh</button>
       </div>
 
       <div class="lb-list" id="fameLeaderboardList">
-        <p style="text-align:center; color:var(--text-muted); padding:20px;">Loading 30 Seconds of Fame standings...</p>
+        <p style="text-align:center; color:var(--text-muted); padding:20px;">Loading 60 Seconds of Fame standings...</p>
       </div>
 
-      <button class="btn btn-primary" style="margin-top:18px;" onclick="switchTab('fame')">Back to 30 Seconds of Fame</button>
+      <button class="btn btn-primary" style="margin-top:18px;" onclick="switchTab('fame')">Back to 60 Seconds of Fame</button>
     </section>
 
     <!-- =================================================================== -->
@@ -1887,7 +1887,7 @@
           Register Next Contestant
         </h2>
         <p style="font-size:1.05rem; color:var(--text-muted); margin-bottom:22px;">
-          Enter the contestant's name below. It will be <strong>locked for this 30-second run</strong> so the audience can follow along clearly.
+          Enter the contestant's name below. It will be <strong>locked for this 60-second run</strong> so the audience can follow along clearly.
         </p>
         <div style="max-width:520px; margin:0 auto;">
           <input
@@ -1994,7 +1994,7 @@
         <button class="admin-subtab" id="subtabWsControl" onclick="switchAdminSubtab('wsControl')">Word Puzzle Control</button>
         <button class="admin-subtab" id="subtabAddSingle" onclick="switchAdminSubtab('single')">+ Quiz Question</button>
         <button class="admin-subtab" id="subtabManageQ" onclick="switchAdminSubtab('manageQ')">All Questions (<span id="totalQCount">0</span>)</button>
-        <button class="admin-subtab" id="subtabFameControl" onclick="switchAdminSubtab('fameControl')">⚡ 30s Fame Control</button>
+        <button class="admin-subtab" id="subtabFameControl" onclick="switchAdminSubtab('fameControl')">⚡ 60s Fame Control</button>
         <button class="admin-subtab" id="subtabFullLb" onclick="switchAdminSubtab('fullLb')">Leaderboards</button>
         <button class="admin-subtab" id="subtabTvSettings" onclick="switchAdminSubtab('tvSettings')">📺 Public Display</button>
       </div>
@@ -2178,14 +2178,14 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         <div class="ws-control-card" style="border-color:#FCD34D; background:#FFFBEB;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div>
-              <strong style="color:#92400E; font-size:1rem;">30 Seconds of Fame Status:</strong>
+              <strong style="color:#92400E; font-size:1rem;">60 Seconds of Fame Status:</strong>
               <span id="adminFameStatusBadge" class="status-pill closed" style="margin-left:6px;">LOCKED</span>
             </div>
             <span class="badge-pill" id="adminFameQCountBadge">0 Questions</span>
           </div>
 
           <p style="font-size:0.84rem; color:#78350F; margin-bottom:12px; line-height:1.45;">
-            When <strong>LIVE</strong>, regular users see the <strong>⚡ 30s Fame</strong> tab for self-play. When <strong>LOCKED</strong>, it stays hidden from players (Stage mode can still be launched by Admin).
+            When <strong>LIVE</strong>, regular users see the <strong>⚡ 60s Fame</strong> tab for self-play. When <strong>LOCKED</strong>, it stays hidden from players (Stage mode can still be launched by Admin).
           </p>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
@@ -2204,9 +2204,19 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
             </div>
             <p id="adminFameSourceSavedMsg" style="margin-top:8px; font-size:0.8rem; font-weight:700; color:var(--success);"></p>
           </div>
+          <div style="border-top:1px solid #FDE68A; padding-top:12px; margin-top:12px;">
+            <label for="adminFameDurationInput" style="display:block; font-size:0.85rem; font-weight:800; color:#92400E; margin-bottom:6px;">
+              Timer Duration (Seconds — Default 60s):
+            </label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="number" id="adminFameDurationInput" min="5" max="600" value="60" style="width:110px; padding:8px 10px; border-radius:8px; border:1px solid #F59E0B; font-weight:700;" />
+              <button type="button" class="btn btn-primary" style="padding:8px 14px;" onclick="adminSaveFameDuration()">Save Timer</button>
+              <span id="adminFameDurationSavedMsg" style="font-size:0.8rem; font-weight:700; color:var(--success);"></span>
+            </div>
+          </div>
         </div>
 
-        <h3 style="font-size:1rem; color:var(--dark-blue); margin-bottom:8px;">Upload 30 Seconds of Fame Question Bank (.docx)</h3>
+        <h3 style="font-size:1rem; color:var(--dark-blue); margin-bottom:8px;">Upload 60 Seconds of Fame Question Bank (.docx)</h3>
         <div class="format-guide">
           <strong>Isolated Question Bank:</strong> Uploaded questions go strictly into <code>fame_questions</code> and never mix with Quiz or Puzzle.
           Mark the correct option with an asterisk <strong>*</strong> at either the <strong>front</strong> or <strong>end</strong> (e.g., <code>*B) Accra</code>, <code>B) Accra *</code>, <code>B. Accra *</code>, or <code>* Accra</code>).
@@ -2311,7 +2321,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
 
         <div style="border-top: 2px solid #E2E8F0; padding-top: 16px; margin-top: 16px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-            <span style="font-size:0.92rem; font-weight:700; color:var(--dark-blue);">⚡ 30 Seconds of Fame — All Runs</span>
+            <span style="font-size:0.92rem; font-weight:700; color:var(--dark-blue);">⚡ 60 Seconds of Fame — All Runs</span>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <select id="adminFameLbFilter" onchange="loadAdminFullLeaderboards()" style="padding:5px 8px; border-radius:8px; border:1px solid var(--border-color); font-size:0.78rem;">
                 <option value="all">All Sources</option>
@@ -2405,17 +2415,17 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         </div>
 
 
-        <!-- Third Column: 30 Seconds of Fame Top 10 -->
+        <!-- Third Column: 60 Seconds of Fame Top 10 -->
         <div class="tv-board-col" id="tvFameBoardCol">
           <div class="tv-board-header">
             <div>
-              <div class="tv-board-title">⚡ 30s Fame Top 10</div>
+              <div class="tv-board-title">⚡ 60s Fame Top 10</div>
               <div class="tv-board-sub" id="tvFameSourceSub">Stage / Admin-registered</div>
             </div>
             <span class="badge-pill" id="tvFameCountBadge">0 Players</span>
           </div>
           <div class="lb-list" id="tvFameLeaderboardList">
-            <p style="text-align:center;color:var(--text-muted);padding:20px;">Loading 30s Fame standings...</p>
+            <p style="text-align:center;color:var(--text-muted);padding:20px;">Loading 60s Fame standings...</p>
           </div>
         </div>
 
@@ -3515,6 +3525,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       const cellMaxPx = gridSize === 10 ? 44 : gridSize === 12 ? 38 : 34;
       gridEl.style.gridTemplateColumns = `repeat(${gridSize}, minmax(22px, ${cellMaxPx}px))`;
 
+      const frag = document.createDocumentFragment();
       for (let r = 0; r < gridSize; r++) {
         for (let c = 0; c < gridSize; c++) {
           const cell = document.createElement("div");
@@ -3527,39 +3538,36 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
             cell.classList.add("found");
           }
 
-          cell.addEventListener("pointerdown", (e) => {
-            e.preventDefault();
-            handleCellPointerDown(r, c);
-          });
-          cell.addEventListener("pointerenter", () => {
-            if (wsIsDragging) handleCellPointerEnter(r, c);
-          });
-
-          gridEl.appendChild(cell);
+          frag.appendChild(cell);
         }
       }
+      gridEl.appendChild(frag);
 
-      gridEl.ontouchmove = (e) => {
-        if (!wsIsDragging) return;
-        const touch = e.touches[0];
-        const target = document.elementFromPoint(touch.clientX, touch.clientY);
-        if (target && target.classList.contains("ws-cell")) {
-          const tr = parseInt(target.dataset.r, 10);
-          const tc = parseInt(target.dataset.c, 10);
-          handleCellPointerEnter(tr, tc);
-        }
-      };
-
-      window.onpointerup = () => {
-        if (wsIsDragging) {
-          wsIsDragging = false;
-          if (wsDragCells.length > 1) {
-            evaluateSelectedPath(wsDragCells);
-            clearSelectedHighlight();
-            wsTapStartCell = null;
+      if (!gridEl.dataset.wsDelegated) {
+        gridEl.dataset.wsDelegated = "1";
+        gridEl.addEventListener("pointerdown", (e) => {
+          const cell = e.target.closest(".ws-cell");
+          if (!cell) return;
+          e.preventDefault();
+          handleCellPointerDown(parseInt(cell.dataset.r, 10), parseInt(cell.dataset.c, 10));
+        });
+        gridEl.addEventListener("pointermove", (e) => {
+          if (!wsIsDragging) return;
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const cell = el && el.closest ? el.closest(".ws-cell") : null;
+          if (cell) handleCellPointerEnter(parseInt(cell.dataset.r, 10), parseInt(cell.dataset.c, 10));
+        });
+        window.addEventListener("pointerup", () => {
+          if (wsIsDragging) {
+            wsIsDragging = false;
+            if (wsDragCells.length > 1) {
+              evaluateSelectedPath(wsDragCells);
+              clearSelectedHighlight();
+              wsTapStartCell = null;
+            }
           }
-        }
-      };
+        });
+      }
 
       renderWordBankChips();
     }
@@ -3592,16 +3600,27 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       return path;
     }
 
+    let wsHighlightedCells = [];
     function highlightCells(cells) {
       clearSelectedHighlight();
-      cells.forEach(([r, c]) => {
-        const el = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
-        if (el) el.classList.add("selected");
+      const gridEl = document.getElementById("wsGridContainer");
+      if (!gridEl) return;
+      const children = gridEl.children;
+      const size = wsGrid.length;
+      cells.forEach(({ r, c }) => {
+        const el = children[r * size + c];
+        if (el) {
+          el.classList.add("selected");
+          wsHighlightedCells.push(el);
+        }
       });
     }
 
     function clearSelectedHighlight() {
-      document.querySelectorAll(".ws-cell.selected").forEach((el) => el.classList.remove("selected"));
+      for (let i = 0; i < wsHighlightedCells.length; i++) {
+        wsHighlightedCells[i].classList.remove("selected");
+      }
+      wsHighlightedCells = [];
     }
 
     function clearCurrentWsSelection() {
@@ -4404,6 +4423,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
     // =========================================================================
     let tvPollingInterval = null;
     let tvRealtimeChannel = null;
+    let lastTvSettingsSig = "";
 
     const DEFAULT_TV_SETTINGS = {
       speedTitle: "⚡ SURVIVAL OF THE FASTEST — SPEED & ACCURACY BOTH COUNT!",
@@ -4515,7 +4535,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       // Poll every 5 seconds as a rock-solid fallback
       tvPollingInterval = setInterval(() => {
         refreshPublicTvLeaderboards();
-      }, 5000);
+      }, 20000);
 
       // Subscribe to instant Supabase Realtime changes if enabled
       if (supabaseClient && typeof supabaseClient.channel === "function") {
@@ -4561,7 +4581,11 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
 
       const tvSettings = getTvDisplaySettings();
       const limitN = tvSettings.topLimit;
-      applyTvDisplaySettingsToDom(tvSettings);
+      const tvSig = JSON.stringify(tvSettings);
+      if (tvSig !== lastTvSettingsSig) {
+        lastTvSettingsSig = tvSig;
+        applyTvDisplaySettingsToDom(tvSettings);
+      }
 
       const [{ data: qData }, { data: wsData }] = await Promise.all([
         supabaseClient
@@ -4639,7 +4663,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         });
       }
 
-      // Also refresh 30 Seconds of Fame Top 10 on TV Display
+      // Also refresh 60 Seconds of Fame Top 10 on TV Display
       await refreshTvFameLeaderboard(limitN);
     }
 
@@ -4686,222 +4710,12 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       container.appendChild(img);
     }
 
-    // Lightweight QR code generator supporting alphanumeric/URL strings up to ~84 bytes
-    function generateQrSvg(text, sizePx) {
-      const matrix = buildQrMatrix(text);
-      if (!matrix) {
-        // Fallback clean visual block if URL is unusually long
-        return `<div style="width:${sizePx}px;height:${sizePx}px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--text-muted);text-align:center;">Open link below on your phone</div>`;
-      }
-      const n = matrix.length;
-      const quiet = 2;
-      const total = n + quiet * 2;
-      let rects = "";
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (matrix[r][c]) {
-            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#001c47"/>`;
-          }
-        }
-      }
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${sizePx}" height="${sizePx}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/>${rects}</svg>`;
-    }
-
-    function buildQrMatrix(str) {
-      const bytes = [];
-      for (let i = 0; i < str.length; i++) {
-        const code = str.charCodeAt(i);
-        if (code < 128) bytes.push(code);
-        else bytes.push(63);
-      }
-
-      // Select QR version (1..6) for ECC Level L (byte mode)
-      const capacities = [0, 17, 32, 53, 78, 106, 134];
-      const totalCodewords = [0, 26, 44, 70, 100, 134, 172];
-      const ecCodewords = [0, 7, 10, 15, 20, 26, 18]; // Note: v6 has 2 blocks in spec, keep v1-v5 single block for simplicity
-      let version = 0;
-      for (let v = 1; v <= 5; v++) {
-        if (bytes.length <= capacities[v]) {
-          version = v;
-          break;
-        }
-      }
-      if (!version) return null;
-
-      const size = 17 + version * 4;
-      const dataLen = totalCodewords[version] - ecCodewords[version];
-
-      // Build bit stream: 4-bit mode (0100) + 8-bit count + 8-bit data + terminator + pad
-      const bits = [];
-      const pushBits = (val, len) => {
-        for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-      };
-      pushBits(4, 4);
-      pushBits(bytes.length, 8);
-      bytes.forEach((b) => pushBits(b, 8));
-      const maxDataBits = dataLen * 8;
-      const termLen = Math.min(4, maxDataBits - bits.length);
-      pushBits(0, termLen);
-      while (bits.length % 8 !== 0) bits.push(0);
-
-      const cw = [];
-      for (let i = 0; i < bits.length; i += 8) {
-        let byte = 0;
-        for (let j = 0; j < 8; j++) byte = (byte << 1) | (bits[i + j] || 0);
-        cw.push(byte);
-      }
-      const padBytes = [0xec, 0x11];
-      let pIdx = 0;
-      while (cw.length < dataLen) {
-        cw.push(padBytes[pIdx % 2]);
-        pIdx++;
-      }
-
-      // Reed-Solomon over GF(256) with primitive polynomial 0x11d
-      const rs = computeReedSolomon(cw, ecCodewords[version]);
-      const fullCw = cw.concat(rs);
-
-      const grid = Array.from({ length: size }, () => Array(size).fill(null));
-      const isReserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-      const placeFinder = (r0, c0) => {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r;
-            const cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            grid[rr][cc] = inBox && (border || center) ? 1 : 0;
-            isReserved[rr][cc] = true;
-          }
-        }
-      };
-
-      placeFinder(0, 0);
-      placeFinder(0, size - 7);
-      placeFinder(size - 7, 0);
-
-      // Alignment pattern for version >= 2 at (size-7, size-7)
-      if (version >= 2) {
-        const ac = size - 7;
-        for (let r = -2; r <= 2; r++) {
-          for (let c = -2; c <= 2; c++) {
-            const val = Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0) ? 1 : 0;
-            grid[ac + r][ac + c] = val;
-            isReserved[ac + r][ac + c] = true;
-          }
-        }
-      }
-
-      // Timing patterns
-      for (let i = 8; i < size - 8; i++) {
-        const bit = i % 2 === 0 ? 1 : 0;
-        if (!isReserved[6][i]) { grid[6][i] = bit; isReserved[6][i] = true; }
-        if (!isReserved[i][6]) { grid[i][6] = bit; isReserved[i][6] = true; }
-      }
-
-      // Dark module
-      grid[size - 8][8] = 1;
-      isReserved[size - 8][8] = true;
-
-      // Reserve format info cells
-      for (let i = 0; i < 9; i++) {
-        if (i < size) isReserved[8][i] = true;
-        if (i < size) isReserved[i][8] = true;
-      }
-      for (let i = 0; i < 8; i++) {
-        isReserved[8][size - 1 - i] = true;
-        isReserved[size - 1 - i][8] = true;
-      }
-
-      // Place data bits in zigzag upwards/downwards
-      const allBits = [];
-      fullCw.forEach((b) => {
-        for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
-      });
-
-      let bitPtr = 0;
-      let upward = true;
-      for (let col = size - 1; col >= 1; col -= 2) {
-        if (col === 6) col--;
-        for (let step = 0; step < size; step++) {
-          const row = upward ? size - 1 - step : step;
-          for (let dx = 0; dx < 2; dx++) {
-            const c = col - dx;
-            if (!isReserved[row][c]) {
-              const rawBit = bitPtr < allBits.length ? allBits[bitPtr++] : 0;
-              // Apply mask 0: (row + col) % 2 === 0
-              const masked = (row + c) % 2 === 0 ? rawBit ^ 1 : rawBit;
-              grid[row][c] = masked;
-            }
-          }
-        }
-        upward = !upward;
-      }
-
-      // Format info for ECC L (01) and Mask 0 (000) -> 0x77c0 (15 bits)
-      const fmtBits = 0x77c0;
-      const getFmtBit = (idx) => (fmtBits >> (14 - idx)) & 1;
-      const aroundCoords = [
-        [0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[7,8],[8,8],[8,7],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0]
-      ];
-      for (let i = 0; i < 15; i++) {
-        const [r, c] = aroundCoords[i];
-        grid[r][c] = getFmtBit(i);
-      }
-      for (let i = 0; i < 8; i++) {
-        grid[8][size - 8 + i] = getFmtBit(i);
-      }
-      for (let i = 0; i < 7; i++) {
-        grid[size - 7 + i][8] = getFmtBit(8 + i);
-      }
-
-      return grid;
-    }
-
-    function computeReedSolomon(data, eccLen) {
-      const gfExp = new Array(512);
-      const gfLog = new Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        gfExp[i] = x;
-        gfLog[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
-
-      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
-
-      let gen = [1];
-      for (let i = 0; i < eccLen; i++) {
-        const next = new Array(gen.length + 1).fill(0);
-        for (let j = 0; j < gen.length; j++) {
-          next[j] ^= gen[j];
-          next[j + 1] ^= gfMul(gen[j], gfExp[i]);
-        }
-        gen = next;
-      }
-
-      const msg = data.concat(new Array(eccLen).fill(0));
-      for (let i = 0; i < data.length; i++) {
-        const coef = msg[i];
-        if (coef !== 0) {
-          for (let j = 1; j < gen.length; j++) {
-            msg[i + j] ^= gfMul(gen[j], coef);
-          }
-        }
-      }
-      return msg.slice(data.length);
-    }
 
 
     // =========================================================================
     // 8. MODE 3: 30 SECONDS OF FAME (ADMIN-GATED, STAGE & SELF-PLAY, .DOCX)
     // =========================================================================
-    const FAME_DURATION_MS = 30000;
+    const fameDurationMs = 30000;
     let fameSettings = {
       is_enabled: false,
       leaderboard_source: "stage_admin",
@@ -4968,7 +4782,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
           openEl.classList.add("hidden");
           closedEl.classList.remove("hidden");
           if (showAlertIfClosed) {
-            alert("30 Seconds of Fame is currently locked by the Admin.");
+            alert("60 Seconds of Fame is currently locked by the Admin.");
           }
         }
       }
@@ -4999,7 +4813,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       if (badge2) badge2.textContent = `${fameQuestionsPool.length} Questions`;
     }
 
-    // Flexible .docx parser for 30 Seconds of Fame (* at front OR end of option)
+    // Flexible .docx parser for 60 Seconds of Fame (* at front OR end of option)
     function parseFameQuestionsFromText(rawText) {
       const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
       const valid = [];
@@ -5096,7 +4910,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
               if (reportEl) reportEl.innerHTML = reportHtml;
               return;
             }
-            if (!confirm(`Found ${valid.length} valid questions in "${file.name}". Upload to 30 Seconds of Fame bank?`)) {
+            if (!confirm(`Found ${valid.length} valid questions in "${file.name}". Upload to 60 Seconds of Fame bank?`)) {
               if (reportEl) reportEl.innerHTML = reportHtml;
               return;
             }
@@ -5106,7 +4920,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
               if (error) {
                 reportHtml += `<div style="color:var(--danger); font-weight:700;">Supabase insert error: ${escapeHtml(error.message)}</div>`;
               } else {
-                reportHtml += `<div style="background:var(--success-bg); border:1px solid #86EFAC; color:var(--success); padding:8px 10px; border-radius:8px; font-weight:700;">✓ Uploaded ${valid.length} questions to 30 Seconds of Fame!</div>`;
+                reportHtml += `<div style="background:var(--success-bg); border:1px solid #86EFAC; color:var(--success); padding:8px 10px; border-radius:8px; font-weight:700;">✓ Uploaded ${valid.length} questions to 60 Seconds of Fame!</div>`;
                 event.target.value = "";
                 await refreshAdminFameControlPanel();
               }
@@ -5122,10 +4936,68 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
     }
 
     async function clearFameQuestions() {
-      if (!confirm("Delete ALL questions from the 30 Seconds of Fame bank?")) return;
+      if (!confirm("Delete ALL questions from the 60 Seconds of Fame bank?")) return;
       if (supabaseClient) {
         await supabaseClient.from("fame_questions").delete().neq("id", "00000000-0000-0000-0000-000000000000");
         await refreshAdminFameControlPanel();
+      }
+    }
+
+    let fameDurationSeconds = 60;
+
+    function getFameDurationSeconds() {
+      const val = Number(fameDurationSeconds);
+      return Number.isFinite(val) && val >= 5 && val <= 600 ? Math.round(val) : 60;
+    }
+
+    function applyFameDurationToUi() {
+      const dur = getFameDurationSeconds();
+      const input = document.getElementById("adminFameDurationInput");
+      if (input && document.activeElement !== input) input.value = String(dur);
+      const stageTd = document.getElementById("fameStageTimerDisplay");
+      if (stageTd && !fameActive) stageTd.textContent = dur + "s";
+      const selfTd = document.getElementById("fameSelfTimerBadge");
+      if (selfTd && !fameActive) selfTd.textContent = dur + "s";
+    }
+
+    async function syncFameDurationFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from("fame_settings")
+          .select("duration_seconds")
+          .eq("id", 1)
+          .maybeSingle();
+        if (!error && data && typeof data.duration_seconds === "number" && data.duration_seconds >= 5) {
+          fameDurationSeconds = data.duration_seconds;
+          applyFameDurationToUi();
+        }
+      } catch (e) {}
+    }
+
+    async function adminSaveFameDuration() {
+      const input = document.getElementById("adminFameDurationInput");
+      const msg = document.getElementById("adminFameDurationSavedMsg");
+      const parsed = parseInt(input ? input.value : "60", 10);
+      if (!Number.isFinite(parsed) || parsed < 5 || parsed > 600) {
+        if (msg) {
+          msg.style.color = "var(--danger)";
+          msg.textContent = "Enter a duration between 5 and 600 seconds.";
+        }
+        return;
+      }
+      fameDurationSeconds = parsed;
+      applyFameDurationToUi();
+      if (supabaseClient) {
+        try {
+          await supabaseClient
+            .from("fame_settings")
+            .upsert({ id: 1, duration_seconds: parsed, updated_at: new Date().toISOString() }, { onConflict: "id" });
+        } catch (e) {}
+      }
+      if (msg) {
+        msg.style.color = "var(--success)";
+        msg.textContent = "Saved (" + parsed + "s).";
       }
     }
 
@@ -5136,7 +5008,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
           .from("fame_settings")
           .upsert({ id: 1, is_enabled: enabled, leaderboard_source: fameSettings.leaderboard_source, updated_at: new Date().toISOString() });
         if (error) {
-          alert("Error updating 30 Seconds of Fame status. Ensure the fame_settings table migration has been run.");
+          alert("Error updating 60 Seconds of Fame status. Ensure the fame_settings table migration has been run.");
           console.error(error);
           return;
         }
@@ -5184,7 +5056,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       const listEl = document.getElementById("adminFameQuestionsList");
       if (!listEl) return;
       if (fameQuestionsPool.length === 0) {
-        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:12px;">No questions uploaded yet for 30 Seconds of Fame.</p>`;
+        listEl.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); text-align:center; padding:12px;">No questions uploaded yet for 60 Seconds of Fame.</p>`;
         return;
       }
       listEl.innerHTML = fameQuestionsPool.slice(0, 60).map((item, idx) => `
@@ -5206,7 +5078,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       }
     }
 
-    // ---- Shared 30-second countdown loop (rAF for crisp, low-overhead timing) ----
+    // ---- Shared 60-second countdown loop (rAF for crisp, low-overhead timing) ----
     function stopFameTimer() {
       if (fameRafId) {
         cancelAnimationFrame(fameRafId);
@@ -5222,10 +5094,11 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
 
       const tick = () => {
         if (!fameActive) return;
-        const elapsed = performance.now() - fameStartMs;
-        const remaining = Math.max(0, FAME_DURATION_MS - elapsed);
+        const fameDurationMs = getFameDurationSeconds() * 1000;
+          const elapsed = performance.now() - fameStartMs;
+        const remaining = Math.max(0, fameDurationMs - elapsed);
         const secText = (remaining / 1000).toFixed(1) + "s";
-        const pct = (remaining / FAME_DURATION_MS) * 100;
+        const pct = (remaining / fameDurationMs) * 100;
 
         if (secText !== fameTimerLastText) {
           fameTimerLastText = secText;
@@ -5285,11 +5158,11 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       btn.textContent = "⚡ Start 30-Second Run";
 
       if (!fameSettings.is_enabled) {
-        alert("30 Seconds of Fame is currently locked.");
+        alert("60 Seconds of Fame is currently locked.");
         return;
       }
       if (fameQuestionsPool.length === 0) {
-        alert("No questions uploaded yet for 30 Seconds of Fame. Please notify the Admin.");
+        alert("No questions uploaded yet for 60 Seconds of Fame. Please notify the Admin.");
         return;
       }
 
@@ -5348,7 +5221,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         await syncFameQuestions();
       }
       if (fameQuestionsPool.length === 0) {
-        msgEl.textContent = "No questions uploaded yet! Upload a .docx file in Admin → 30s Fame Control.";
+        msgEl.textContent = "No questions uploaded yet! Upload a .docx file in Admin → 60s Fame Control.";
         return;
       }
 
@@ -5452,7 +5325,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       fameActive = false;
       stopFameTimer();
 
-      const durationMs = Math.min(FAME_DURATION_MS, Math.max(1, Math.round(performance.now() - fameStartMs)));
+      const durationMs = Math.min(fameDurationMs, Math.max(1, Math.round(performance.now() - fameStartMs)));
       const accuracy = fameAnswered > 0 ? Math.round((fameScore / fameAnswered) * 100) : 0;
       const avgResponseMs = fameAnswered > 0 ? Math.round(durationMs / fameAnswered) : 0;
 
@@ -5488,7 +5361,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         document.getElementById("viewFameResults").classList.remove("hidden");
         document.getElementById("fameResScore").textContent = fameScore;
         document.getElementById("fameResPlayerName").textContent = famePlayerName;
-        document.getElementById("fameResSourceLabel").textContent = "Self-Play • 30 Seconds of Fame";
+        document.getElementById("fameResSourceLabel").textContent = "Self-Play • 60 Seconds of Fame";
         document.getElementById("fameResAccuracy").textContent = `${accuracy}%`;
         document.getElementById("fameResAnswered").textContent = fameAnswered;
         document.getElementById("fameResAvgTime").textContent = `${(avgResponseMs / 1000).toFixed(1)}s`;
@@ -5498,7 +5371,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
           const { error } = await supabaseClient.from("fame_runs").insert([payload]);
           msgEl.textContent = error
             ? "Could not save run. Check Supabase fame_runs policy."
-            : "✓ Your speed-run is live on the 30 Seconds of Fame leaderboard!";
+            : "✓ Your speed-run is live on the 60 Seconds of Fame leaderboard!";
         }
         const bc = document.getElementById("fameBreakdownContainer");
         if (bc) {
@@ -5544,7 +5417,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
         .limit(10);
 
       if (error || !data || data.length === 0) {
-        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">No 30 Seconds of Fame runs recorded yet for this source.</p>`;
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:20px;">No 60 Seconds of Fame runs recorded yet for this source.</p>`;
         return;
       }
 
@@ -5617,14 +5490,14 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
     }
 
     async function clearEntireFameLeaderboard() {
-      if (!confirm("WARNING: Delete ALL 30 Seconds of Fame runs?")) return;
+      if (!confirm("WARNING: Delete ALL 60 Seconds of Fame runs?")) return;
       if (supabaseClient) {
         await supabaseClient.from("fame_runs").delete().neq("id", "00000000-0000-0000-0000-000000000000");
         loadAdminFullLeaderboards();
       }
     }
 
-    // Hook 30s Fame runs into Admin Full Leaderboards
+    // Hook 60s Fame runs into Admin Full Leaderboards
     const _origLoadAdminFullLeaderboards = loadAdminFullLeaderboards;
     loadAdminFullLeaderboards = async function () {
       await _origLoadAdminFullLeaderboards();
@@ -5639,7 +5512,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       if (filterVal !== "all") query = query.eq("source", filterVal);
       const { data } = await query;
       if (!data || data.length === 0) {
-        fameContainer.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">No 30 Seconds of Fame runs yet.</p>`;
+        fameContainer.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">No 60 Seconds of Fame runs yet.</p>`;
         return;
       }
       fameContainer.innerHTML = data.map((row, idx) => `
@@ -5657,7 +5530,7 @@ D. Hazrat Mirza Bashir-ud-Din Mahmud Ahmad (ra)</pre>
       `).join("");
     };
 
-    // Initial sync for 30 Seconds of Fame visibility
+    // Initial sync for 60 Seconds of Fame visibility
     syncFameState(false);
     syncFameQuestions();
 
